@@ -1,4 +1,4 @@
-name: Daily analysis
+name: Daily-analysis
 
 on:
   schedule:
