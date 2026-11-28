@@ -1,2 +1,2 @@
 # trade repository
-تحلیل ترید
+trade analyzer 
