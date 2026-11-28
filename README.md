@@ -1,0 +1,2 @@
+# trade-repository
+تحلیل ترید
