@@ -1,0 +1,23 @@
+import requests
+import pandas as pd
+
+COINS = ["bitcoin", "ethereum", "solana"]
+
+def rsi(series, n=14):
+    delta = series.diff()
+    gain = delta.clip(lower=0).rolling(n).mean()
+    loss = (-delta.clip(upper=0)).rolling(n).mean()
+    return 100 - 100 / (1 + gain / loss)
+
+lines = ["# Daily report", ""]
+for coin in COINS:
+    url = f"https://api.coingecko.com/api/v3/coins/{coin}/market_chart"
+    data = requests.get(url, params={"vs_currency": "usd", "days": 120, "interval": "daily"}).json()
+    price = pd.Series([p[1] for p in data["prices"]])
+    sma20, sma50 = price.rolling(20).mean().iloc[-1], price.rolling(50).mean().iloc[-1]
+    r = rsi(price).iloc[-1]
+    trend = "up" if sma20 > sma50 else "down"
+    note = "overbought" if r > 70 else "oversold" if r < 30 else "neutral"
+    lines.append(f"- {coin}: price {price.iloc[-1]:.2f}, trend {trend}, RSI {r:.0f} ({note})")
+
+open("report.md", "w").write("\n".join(lines))
