@@ -1,2 +1,2 @@
-# trade-repository
+# trade repository
 تحلیل ترید
